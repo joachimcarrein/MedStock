@@ -20,5 +20,7 @@ services:
 backup: cold
 options:
   log_level: info
+  telemetry: true
 schema:
   log_level: list(trace|debug|info|warning|error)?
+  telemetry: bool
