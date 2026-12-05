@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Install count: at startup and once a day a random install ID, the app name and the version, nothing else.
+  Turn it off with the new `telemetry` option in the app configuration (see Privacy in the documentation).
+
 ## 2026.11.8
 
 - Optional sensor per profile with the next intake moment (timestamp), for automations; names only when the per-medication sensors are on.

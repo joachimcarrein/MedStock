@@ -1,0 +1,9 @@
+configuration:
+  log_level:
+    name: Log level
+    description: How much the app writes to its log. Restart the app after changing it.
+  telemetry:
+    name: Anonymous install count
+    description: >-
+      Once at startup and once a day, send a random install ID, the app name and the version, to count installs per version.
+      Nothing else is sent. Turn it off to stop all pings.

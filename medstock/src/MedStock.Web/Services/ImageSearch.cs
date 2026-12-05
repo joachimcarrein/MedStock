@@ -9,7 +9,7 @@ public enum ImageSource { Wikimedia, DailyMed }
 
 public sealed record ImageHit(string ThumbUrl, string Title, string PageUrl);
 
-/// <summary>Searches pictures by name. Only used when the user taps "search" on a medication (the only external calls).</summary>
+/// <summary>Searches pictures by name. Only used when the user taps "search" on a medication.</summary>
 public interface IImageSearch
 {
     /// <summary>Throws <see cref="ImageSearchUnavailableException"/> when the service cannot be reached.</summary>

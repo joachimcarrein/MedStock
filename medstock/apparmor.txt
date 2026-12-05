@@ -7,7 +7,7 @@
 profile medstock flags=(attach_disconnected,mediate_deleted) {
   #include <abstractions/base>
 
-  # Kestrel on 8099, DNS and HTTP to the Supervisor proxy; netlink for .NET's network interface queries.
+  # Kestrel on 8099, DNS and HTTP to the Supervisor proxy, HTTPS for picture search and the install count; netlink for .NET's network interface queries.
   network inet stream,
   network inet6 stream,
   network inet dgram,

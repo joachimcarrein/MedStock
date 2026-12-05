@@ -50,13 +50,17 @@ builder.Services.AddSingleton<SensorStatus>();
 builder.Services.AddScoped<SensorSync>();
 builder.Services.AddSingleton<Func<IMqttConnection>>(() => new MqttNetConnection());
 builder.Services.AddHostedService<SensorWorker>();
-// The only external services (Wikimedia Commons, DailyMed), and only when the user taps "search" for a picture.
+// Picture search (Wikimedia Commons, DailyMed), only when the user taps "search" for a picture.
 // Wikimedia asks for a descriptive User-Agent.
 builder.Services.AddHttpClient<IImageSearch, ImageSearchService>(c =>
 {
     c.Timeout = TimeSpan.FromSeconds(15);
     c.DefaultRequestHeaders.UserAgent.ParseAdd($"MedStock/{DbInitializer.AppVersion} (+https://github.com/joachimcarrein/MedStock)");
 });
+// Install count (random install ID, app slug, version), add-on mode only; off with the telemetry option.
+builder.Services.AddSingleton(new TelemetryOptions(addonMode && (!bool.TryParse(builder.Configuration["telemetry"], out var telemetry) || telemetry)));
+builder.Services.AddHttpClient(TelemetryWorker.HttpClientName, c => c.Timeout = TelemetryWorker.Timeout);
+builder.Services.AddHostedService<TelemetryWorker>();
 builder.Services.AddMemoryCache();
 
 builder.Services.AddDbContext<MedStockDb>(o => o.UseSqlite($"Data Source={paths.DbPath}"));

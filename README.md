@@ -14,11 +14,31 @@ and tells you **how many days you have left**, without logging every single inta
 - A doctor screen that tells you what to ask for, and how many boxes, to cover the next 90 days.
 - A trip planner: what to buy before you leave and what to take along.
 - Scan the barcode on a box to open the right medication (read on the phone, no lookup online).
-- Works inside the Home Assistant sidebar and Companion app via ingress. No extra ports, no cloud. The only
-  external call is the optional picture search (Wikimedia Commons or DailyMed), when you tap it. Data is part of your Home
-  Assistant backups and can be exported and imported as JSON.
+- Works inside the Home Assistant sidebar and Companion app via ingress, no extra ports. Everything runs locally; the
+  only outside connections are the picture search (Wikimedia Commons or DailyMed), only when you tap it, and an
+  install count with a random install ID that you can turn off (see [Privacy](#privacy--install-statistics)). Data is part of your
+  Home Assistant backups and can be exported and imported as JSON.
 
 The UI is available in English, Dutch and French.
+
+## Privacy / install statistics
+
+Everything you enter stays in your Home Assistant. To know how many installs each version has, MedStock sends one
+small message at startup and once a day to `https://ha-app-installs.joachim-carrein.workers.dev/ping`, containing only:
+
+- a random install ID, generated on first start and stored in the app's `/data` folder; it is random and not derived
+  from anything about you or your system;
+- the app name (`medstock`);
+- the app version.
+
+No medication, profile, user, Home Assistant or network details are sent, and the counting service does not store
+IP addresses.
+If the message fails, the app carries on as usual. The counting service is open source:
+[HA-App-Installs-Cloudflare-Worker](https://github.com/joachimcarrein/HA-App-Installs-Cloudflare-Worker), so anyone
+can read exactly what it stores.
+
+To turn it off: **Settings › Apps › MedStock › Configuration**, switch off **Anonymous install count** (`telemetry`),
+save and restart the app. Nothing is sent from then on and no ID file is created.
 
 <p>
   <img src="docs/screenshots/overview.png" alt="Overview: still to take today and medication sorted by urgency" width="260">
