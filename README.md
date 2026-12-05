@@ -1,6 +1,8 @@
 # MedStock – Home Assistant app
 
 [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjoachimcarrein%2FMedStock)
+[![Active installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fha-app-installs.joachim-carrein.workers.dev%2Fbadge%2Fmedstock%2Factive)](https://ha-app-installs.joachim-carrein.workers.dev/#medstock)
+[![Total installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fha-app-installs.joachim-carrein.workers.dev%2Fbadge%2Fmedstock%2Finstalls)](https://ha-app-installs.joachim-carrein.workers.dev/#medstock)
 
 MedStock is a Home Assistant app (add-on) that tracks the medication stock of a household
 and tells you **how many days you have left**, without logging every single intake.
@@ -35,7 +37,8 @@ No medication, profile, user, Home Assistant or network details are sent, and th
 IP addresses.
 If the message fails, the app carries on as usual. The counting service is open source:
 [HA-App-Installs-Cloudflare-Worker](https://github.com/joachimcarrein/HA-App-Installs-Cloudflare-Worker), so anyone
-can read exactly what it stores.
+can read exactly what it stores. The resulting counts (aggregate numbers only, no install IDs) are public on the
+[MedStock install statistics](https://ha-app-installs.joachim-carrein.workers.dev/#medstock) page.
 
 To turn it off: **Settings › Apps › MedStock › Configuration**, switch off **Anonymous install count** (`telemetry`),
 save and restart the app. Nothing is sent from then on and no ID file is created.
