@@ -3,14 +3,14 @@ using MedStock.Web.Data;
 
 namespace MedStock.Web.Services;
 
-/// <summary>Whether the anonymous install count is on: the <c>telemetry</c> app option (default true), add-on mode only.</summary>
+/// <summary>Whether the install count is on: the <c>telemetry</c> app option (default true), add-on mode only.</summary>
 public sealed class TelemetryOptions(bool enabled)
 {
     public bool Enabled { get; } = enabled;
 }
 
 /// <summary>
-/// Anonymous install count: at startup and every 24 hours, a random install ID, the app slug and the version.
+/// Install count: at startup and every 24 hours, a random install ID, the app slug and the version.
 /// Nothing else. Every failure is swallowed and logged at debug level only.
 /// </summary>
 public sealed class TelemetryWorker(IHttpClientFactory http, AppPaths paths, TelemetryOptions options, ILogger<TelemetryWorker> log)

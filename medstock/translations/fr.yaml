@@ -5,5 +5,5 @@ configuration:
   telemetry:
     name: Comptage anonyme des installations
     description: >-
-      Au démarrage puis une fois par jour, envoie un identifiant aléatoire, le nom de l'app et la version, pour compter
+      Au démarrage puis une fois par jour, envoie un identifiant d'installation aléatoire, le nom de l'app et la version, pour compter
       les installations par version. Rien d'autre n'est envoyé. Désactivez cette option pour arrêter tous les envois.

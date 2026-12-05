@@ -5,5 +5,5 @@ configuration:
   telemetry:
     name: Anonieme installatietelling
     description: >-
-      Bij het starten en één keer per dag een willekeurige ID, de naam van de app en de versie versturen, om installaties
+      Bij het starten en één keer per dag een willekeurige installatie-ID, de naam van de app en de versie versturen, om installaties
       per versie te tellen. Er wordt niets anders verstuurd. Zet dit uit om alle pings te stoppen.

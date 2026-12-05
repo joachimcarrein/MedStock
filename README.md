@@ -16,21 +16,23 @@ and tells you **how many days you have left**, without logging every single inta
 - Scan the barcode on a box to open the right medication (read on the phone, no lookup online).
 - Works inside the Home Assistant sidebar and Companion app via ingress, no extra ports. Everything runs locally; the
   only outside connections are the picture search (Wikimedia Commons or DailyMed), only when you tap it, and an
-  anonymous install count you can turn off (see [Privacy](#privacy--anonymous-statistics)). Data is part of your
+  install count with a random install ID that you can turn off (see [Privacy](#privacy--install-statistics)). Data is part of your
   Home Assistant backups and can be exported and imported as JSON.
 
 The UI is available in English, Dutch and French.
 
-## Privacy / anonymous statistics
+## Privacy / install statistics
 
 Everything you enter stays in your Home Assistant. To know how many installs each version has, MedStock sends one
 small message at startup and once a day to `https://ha-app-installs.joachim-carrein.workers.dev/ping`, containing only:
 
-- a random ID, generated on first start and stored in the app's `/data` folder (it says nothing about you or your system);
+- a random install ID, generated on first start and stored in the app's `/data` folder; it is random and not derived
+  from anything about you or your system;
 - the app name (`medstock`);
 - the app version.
 
-No medication, profile, user, Home Assistant or network details are sent, and the IP address is not stored.
+No medication, profile, user, Home Assistant or network details are sent, and the counting service does not store
+IP addresses.
 If the message fails, the app carries on as usual. The counting service is open source:
 [HA-App-Installs-Cloudflare-Worker](https://github.com/joachimcarrein/HA-App-Installs-Cloudflare-Worker), so anyone
 can read exactly what it stores.

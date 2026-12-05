@@ -8,7 +8,8 @@ Thanks for helping! MedStock handles medical data of households, so a few rules 
   Use made-up names ("Medicine A") or the demo data (`--demo`).
 - **Logs contain identifiers only** at `info`/`warning`/`error` level: no medication, profile or user names, no
   notification texts. There are tests for this.
-- **No external calls** except the Supervisor proxy and the user-initiated picture search. No telemetry.
+- **No external calls** except the Supervisor proxy, the user-initiated picture search and the install count
+  (random install ID, app name, version; off with the `telemetry` option). No other telemetry.
 - **English** for code, comments, commits, docs. UI texts in English and Dutch.
 
 ## Development

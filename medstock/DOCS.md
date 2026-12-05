@@ -372,9 +372,9 @@ Nothing is overwritten or deleted. Add the photos again afterwards.
 | To-do list (optional) | "Name strength (profile)" on the chosen Home Assistant list. |
 | Picture search (optional) | Only when you tap **Search**: the search text to Wikimedia Commons or DailyMed; your phone loads the previews from there. |
 | App log | Identifiers and counts only, never medication or profile names (at `info` level). |
-| Anonymous install count (on unless you turn off `telemetry`) | At startup and once a day: a random install ID (stored in `/data/install-id`), the app name and the version, to `ha-app-installs.joachim-carrein.workers.dev`, to count installs per version. The IP address is not stored. |
+| Install count (on unless you turn off `telemetry`) | At startup and once a day: a random install ID (stored in `/data/install-id`, not derived from anything about you or your system), the app name and the version, to `ha-app-installs.joachim-carrein.workers.dev`, to count installs per version. The counting service does not store IP addresses. |
 
-MedStock contacts nothing else outside your Home Assistant.
+Apart from the picture search and the install count above, MedStock contacts nothing outside your Home Assistant.
 
 ## Configuration
 
