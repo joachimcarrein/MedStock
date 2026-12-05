@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026.12.0
+
 - Install count: at startup and once a day a random install ID, the app name and the version, nothing else.
   Turn it off with the new `telemetry` option in the app configuration (see Privacy in the documentation).
   The aggregate counts are public on the [install statistics](https://ha-app-installs.joachim-carrein.workers.dev/#medstock) page.
