@@ -375,6 +375,8 @@ Nothing is overwritten or deleted. Add the photos again afterwards.
 | Install count (on unless you turn off `telemetry`) | At startup and once a day: a random install ID (stored in `/data/install-id`, not derived from anything about you or your system), the app name and the version, to `ha-app-installs.joachim-carrein.workers.dev`, to count installs per version. The counting service does not store IP addresses. |
 
 Apart from the picture search and the install count above, MedStock contacts nothing outside your Home Assistant.
+The install counts (aggregate numbers only, no install IDs) are public on the
+[MedStock install statistics](https://ha-app-installs.joachim-carrein.workers.dev/#medstock) page.
 
 ## Configuration
 
