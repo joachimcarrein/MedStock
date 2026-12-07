@@ -140,6 +140,8 @@ public sealed class ImportService(MedStockDb db, IClock clock, SensorSignal sens
             everyFrom = from;
         }
         if (e.Every > 1 && everyFrom is null) return false;
+        bool cycle = mode == UsageMode.PerDay && (e.CycleOnDays > 0 || e.CycleOffDays > 0);
+        if (cycle && (e.CycleOnDays is < 1 or > 365 || e.CycleOffDays is < 1 or > 365 || everyFrom is null || e.Every != 1)) return false;
 
         if (e.Stock is { } s)
         {
@@ -161,7 +163,9 @@ public sealed class ImportService(MedStockDb db, IClock clock, SensorSignal sens
             Moments = mode == UsageMode.PerDay ? moments : [],
             WeeklyTime = mode == UsageMode.Weekly ? weeklyTime : null,
             Every = mode == UsageMode.AsNeeded ? 1 : e.Every,
-            EveryFrom = mode == UsageMode.AsNeeded || e.Every == 1 ? null : everyFrom,
+            EveryFrom = mode == UsageMode.AsNeeded || (e.Every == 1 && !cycle) ? null : everyFrom,
+            CycleOnDays = cycle ? e.CycleOnDays : 0,
+            CycleOffDays = cycle ? e.CycleOffDays : 0,
         };
         if (mode == UsageMode.PerDay && moments.Count > 0) m.PerDay = moments.Sum(x => x.Amount); // the moments win
         return true;

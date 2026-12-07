@@ -129,18 +129,38 @@
         </div>
 
         <div class="rhythm mode-regular">
-            <label class="inline-form">
+            <div class="rhythm-kind mode-perday" role="radiogroup" aria-label="@L["Rhythm"]">
+                <span class="small">@L["Rhythm"]</span>
+                @foreach (var kind in MedicationInput.RhythmKinds)
+                {
+                    <label class="inline"><input type="radio" name="Input.Rhythm" value="@kind" checked="@(Model.Input.Kind == kind)" /> @L["Rhythm_" + kind]</label>
+                }
+            </div>
+            <label class="inline-form rhythm-every">
                 <span>@L["Every_Before"]</span>
                 <input name="Input.Every" value="@Model.Input.Every" type="number" min="1" max="365" step="1" inputmode="numeric" aria-label="@L["Every_Before"]" />
                 <span class="mode-perday">@L["Every_Days"]</span><span class="mode-weekly">@L["Every_Weeks"]</span>
             </label>
             <span asp-validation-for="Input.Every" class="error small"></span>
-            <label class="every-from" hidden="@(Model.Input.Every is not > 1 && Model.ViewData.ModelState["Input.EveryFrom"]?.Errors.Count is not > 0)">
-                @L["Every_From"]
+            <div class="rhythm-cycle mode-perday">
+                <div class="inline-form">
+                    <input name="Input.CycleOnDays" value="@Model.Input.CycleOnDays" type="number" min="1" max="365" step="1" inputmode="numeric" aria-label="@L["Cycle_On"]" />
+                    <span>@L["Cycle_On"]</span>
+                    <input name="Input.CycleOffDays" value="@Model.Input.CycleOffDays" type="number" min="1" max="365" step="1" inputmode="numeric" aria-label="@L["Cycle_Off"]" />
+                    <span>@L["Cycle_Off"]</span>
+                </div>
+                <span asp-validation-for="Input.CycleOnDays" class="error small"></span>
+                <span asp-validation-for="Input.CycleOffDays" class="error small"></span>
+            </div>
+            <label class="every-from" hidden="@(!Model.Input.UsesFromDate && Model.ViewData.ModelState["Input.EveryFrom"]?.Errors.Count is not > 0)">
+                <span class="from-every">@L["Every_From"]</span><span class="from-cycle">@L["Cycle_From"]</span>
                 <input type="date" name="Input.EveryFrom" value="@Model.Input.EveryFrom?.ToString("yyyy-MM-dd", inv)" />
-                <small class="muted">@L["Every_From_Help"]</small>
+                <small class="muted from-every">@L["Every_From_Help"]</small><small class="muted from-cycle">@L["Cycle_From_Help"]</small>
                 <span asp-validation-for="Input.EveryFrom" class="error small"></span>
             </label>
+            <p class="small cycle-preview rhythm-cycle mode-perday" data-cycle-preview aria-live="polite"
+               data-lang="@System.Globalization.CultureInfo.CurrentUICulture.Name"
+               data-on="@L["Cycle_StatusOn"]" data-off="@L["Cycle_StatusOff"]"></p>
         </div>
 
         <div class="mode-asneeded">

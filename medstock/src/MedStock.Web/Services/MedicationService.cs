@@ -71,7 +71,8 @@ public sealed class MedicationService(MedStockDb db, IClock clock, CurrentUser u
             apply(m);
             var usageChanged = before.Mode != m.UsageMode || before.PerDay != m.PerDay || before.MinStockUnits != m.MinStockUnits
                                || !before.Weekly.SequenceEqual(m.Weekly) || before.EndDate != m.EndDate
-                               || before.Every != m.Every || before.EveryFrom != m.EveryFrom; // times alone change no usage
+                               || before.Every != m.Every || before.EveryFrom != m.EveryFrom
+                               || before.CycleOnDays != m.CycleOnDays || before.CycleOffDays != m.CycleOffDays; // times alone change no usage
             if (usageChanged)
             {
                 if (latest.Id != expectedSnapshotId) throw new StaleSnapshotException();

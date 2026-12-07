@@ -11,12 +11,43 @@
     if (sel && box) box.hidden = sel.value !== 'new';
   }
 
-  // "Every N days/weeks": the start date only matters from N = 2.
+  function checked(f, name) { var r = f.querySelector('[name="' + name + '"]:checked'); return r ? r.value : ''; }
+  function num(f, name) { var i = f.querySelector('[name="' + name + '"]'); return i ? parseInt(i.value, 10) : NaN; }
+
+  // The start date: "every N days/weeks" from N = 2, and always with a stop period (first dose of the current cycle).
   function syncEvery() {
     var f = form(); if (!f) return;
-    var every = f.querySelector('[name="Input.Every"]');
     var from = f.querySelector('.every-from');
-    if (every && from) from.hidden = !(parseInt(every.value, 10) > 1);
+    if (!from) return;
+    var mode = checked(f, 'Input.UsageMode');
+    var rhythm = checked(f, 'Input.Rhythm');
+    var every = num(f, 'Input.Every') > 1;
+    from.hidden = !(mode === 'Weekly' ? every : mode === 'PerDay' && (rhythm === 'cycle' || (rhythm === 'every' && every)));
+    syncPreview(f, mode === 'PerDay' && rhythm === 'cycle');
+  }
+
+  // Stop period: where the cycle stands today, so a wrong start date or wrong numbers show before saving.
+  function syncPreview(f, cycle) {
+    var p = f.querySelector('[data-cycle-preview]'); if (!p) return;
+    var on = num(f, 'Input.CycleOnDays'), off = num(f, 'Input.CycleOffDays');
+    var fromValue = (f.querySelector('[name="Input.EveryFrom"]') || {}).value;
+    if (!cycle || !(on > 0) || !(off > 0) || !fromValue) { p.textContent = ''; return; }
+    var DAY = 86400000;
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var parts = fromValue.split('-');
+    var anchor = Date.UTC(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(anchor)) { p.textContent = ''; return; }
+    var len = on + off;
+    var day = ((Math.round((today - anchor) / DAY) % len) + len) % len;
+    var fmt = function (t) {
+      return new Date(t).toLocaleDateString(p.dataset.lang || undefined, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+    };
+    var fill = function (s, args) { return s.replace(/\{(\d)\}/g, function (_, k) { return args[+k]; }); };
+    var restart = today + (len - day) * DAY;
+    p.textContent = day >= on
+      ? fill(p.dataset.off, [day - on + 1, off, fmt(restart)])
+      : fill(p.dataset.on, [day + 1, on, fmt(today + (on - day) * DAY), fmt(restart - DAY), fmt(restart)]);
   }
 
   // Intake moment rows are bound as Input.Moments[i]; keep the indexes contiguous after adding or removing a row.
@@ -33,9 +64,10 @@
 
   document.addEventListener('change', function (e) {
     if (e.target.id === 'profile-select') syncProfile();
+    if (/^Input\.(UsageMode|Rhythm|EveryFrom)$/.test(e.target.name)) syncEvery();
   });
   document.addEventListener('input', function (e) {
-    if (e.target.name === 'Input.Every') syncEvery();
+    if (/^Input\.(Every|EveryFrom|CycleOnDays|CycleOffDays)$/.test(e.target.name)) syncEvery();
   });
   document.addEventListener('click', function (e) {
     var f = form(); if (!f || !f.contains(e.target)) return;

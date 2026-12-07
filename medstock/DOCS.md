@@ -46,6 +46,7 @@ To update: **App store › ⋮ › Check for updates**, then **Update** on the a
 | Injection every two weeks | Injection | 2 | Weekly pattern: Saturday **1**, every **2** weeks, starting from the next injection day | 1 + 0 |
 | One pill every other day | Pill | 30 | Daily: **1**, every **2** days, starting from a day with a dose | 20 + 0 |
 | Half a pill every day | Pill | 28 | Daily: 08:00 **0.5** | 20 + 0 |
+| Contraceptive pill, strips of 21 with a stop week | Pill | 21 | Daily: 21:00 **1**, with a stop period: **21** days on, then **7** days off, first pill of the current strip | 13 + 1 |
 | Painkiller when needed | Pill | 20 | As needed, minimum stock **10** | 6 + 1 |
 
 - **Daily**: one line per intake moment with a time and an amount; **+ Intake moment** adds a line. The units per day
@@ -54,6 +55,12 @@ To update: **App store › ⋮ › Check for updates**, then **Update** on the a
 - **Weekly pattern**: units per weekday and one time (optional). **Same every day** copies the first value to all days.
 - **Every N days / weeks**: for medication that is not taken every day or every week. **Starting from** is a day with
   a dose (for "every N weeks": any day of a week with a dose); MedStock counts the rhythm from there, also backwards.
+- **With a stop period** (daily only): X days on, then Y days off, e.g. a contraceptive pill with strips of 21 and a
+  stop week (21 and 7 are filled in already). **First dose of the current cycle** is the day you took the first pill of the
+  strip you are using now. Under the fields MedStock shows where the cycle stands (day 8 of 21, the next stop period,
+  when to start again), so a wrong date shows before you save. During the stop period no stock is used and no intake
+  reminders are sent; "days left" counts the stop weeks as ordinary days, so the alert to buy comes at the right time.
+  After you set a stop period, the detail page asks for a recount so the stock matches what you really have.
 - **Doses without a time** count as still to take until 20:00 and as taken after that, when you recount or enter the
   first stock. Change that time in **Settings › For everyone** (e.g. 08:00 if you take everything in the morning).
 - **As needed**: no fixed usage, so no "days remaining". The stock only goes down when you tap **−1** / **−n** on the

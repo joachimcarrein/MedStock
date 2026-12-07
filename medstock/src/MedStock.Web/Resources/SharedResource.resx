@@ -292,6 +292,17 @@
   <data name="Every_Weeks" xml:space="preserve"><value>week(s)</value></data>
   <data name="Every_From" xml:space="preserve"><value>Starting from</value></data>
   <data name="Every_From_Help" xml:space="preserve"><value>A day with a dose (e.g. the next or the last one); the rhythm is counted from there.</value></data>
+  <data name="Rhythm" xml:space="preserve"><value>Rhythm</value></data>
+  <data name="Rhythm_daily" xml:space="preserve"><value>Every day</value></data>
+  <data name="Rhythm_every" xml:space="preserve"><value>Every few days</value></data>
+  <data name="Rhythm_cycle" xml:space="preserve"><value>With a stop period</value></data>
+  <data name="Cycle_On" xml:space="preserve"><value>days on, then</value></data>
+  <data name="Cycle_Off" xml:space="preserve"><value>days off</value></data>
+  <data name="Cycle_From" xml:space="preserve"><value>First dose of the current cycle</value></data>
+  <data name="Cycle_From_Help" xml:space="preserve"><value>For a pill strip: the day you took the first pill of the current strip. The cycle is counted from there.</value></data>
+  <data name="Cycle_StatusOn" xml:space="preserve"><value>Day {0} of {1} · stop period {2} – {3} · start again on {4}</value></data>
+  <data name="Cycle_StatusOff" xml:space="preserve"><value>Stop period, day {0} of {1} · start again on {2}</value></data>
+  <data name="Flash_Cycle" xml:space="preserve"><value>Stop period saved. Recount the stock now so it matches what you have.</value></data>
   <data name="Recount_Result" xml:space="preserve"><value>Will be recorded as {0}.</value></data>
   <data name="Recount_Deducted" xml:space="preserve"><value>Already deducted for today: {0} ({1}).</value></data>
   <data name="Recount_NoTime" xml:space="preserve"><value>no time</value></data>

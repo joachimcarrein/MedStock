@@ -159,6 +159,16 @@ label.inline input { margin: 0; flex: none; }
 .usage:has(input[value="PerDay"]:checked) :is(.mode-weekly, .mode-asneeded),
 .usage:has(input[value="Weekly"]:checked) :is(.mode-perday, .mode-asneeded),
 .usage:has(input[value="AsNeeded"]:checked) :is(.mode-perday, .mode-weekly) { display: none; }
+/* Rhythm of a daily schedule: every day, every N days or a stop period (e.g. 21 days on, 7 off). */
+.rhythm-kind { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; margin-bottom: 0.5rem; }
+.rhythm-cycle .inline-form { flex-wrap: wrap; }
+.usage:has(input[value="PerDay"]:checked) .rhythm:not(:has(input[value="every"]:checked)) .rhythm-every,
+.rhythm:not(:has(input[value="cycle"]:checked)) .rhythm-cycle,
+.from-cycle,
+.usage:has(input[value="PerDay"]:checked) .rhythm:has(input[value="cycle"]:checked) .from-every { display: none; }
+.usage:has(input[value="PerDay"]:checked) .rhythm:has(input[value="cycle"]:checked) .from-cycle { display: inline; }
+.usage:has(input[value="PerDay"]:checked) .rhythm:has(input[value="cycle"]:checked) small.from-cycle { display: block; }
+.cycle-preview:empty { display: none; }
 .med-form:has(input[value="AsNeeded"]:checked) .mode-regular { display: none; }
 .med-form:has(#profile-select option[value="new"]:not(:checked)) .new-profile { display: none; }
 

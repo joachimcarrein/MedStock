@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Daily schedules can have a **stop period**: X days on, then Y days off (e.g. a contraceptive pill, strips of 21 with
+  a stop week). Choose **Rhythm › With a stop period** and the day of the first pill of the current strip; the form
+  shows where the cycle stands before you save, the detail page shows the current day and the next stop period. No
+  stock is used and no reminders are sent during the stop period. Included in export and import.
+
 ## 2026.12.0
 
 - Install count: at startup and once a day a random install ID, the app name and the version, nothing else.
