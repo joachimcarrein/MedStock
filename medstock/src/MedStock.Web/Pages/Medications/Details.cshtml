@@ -80,6 +80,10 @@
     {
         <p class="muted">@lastDose</p>
     }
+    @if (Texts.CycleStatus(m, Model.Today, ui) is { } cycle)
+    {
+        <p class="small cycle-status">@cycle</p>
+    }
     @if (m.Paused)
     {
         <p class="muted small">@L["Paused_Info"]</p>
@@ -111,7 +115,7 @@
         </form>
     }
 
-    <details class="recount" open="@(Model.Error is not null && Request.Query["handler"] == "Recount")">
+    <details class="recount" open="@((Model.Error is not null && Request.Query["handler"] == "Recount") || Model.Done == "cycle")">
         <summary role="button" class="secondary">@L["Action_Recount"]</summary>
         <form method="post" asp-page-handler="Recount" asp-route-id="@m.Id" hx-disabled-elt="find button" data-recount
               data-type="@m.Type" data-upp="@m.UnitsPerPackage.ToString(System.Globalization.CultureInfo.InvariantCulture)"

@@ -292,6 +292,17 @@
   <data name="Every_Weeks" xml:space="preserve"><value>week/weken</value></data>
   <data name="Every_From" xml:space="preserve"><value>Vanaf</value></data>
   <data name="Every_From_Help" xml:space="preserve"><value>Een dag met een dosis (bv. de volgende of de laatste); daarvan wordt het ritme geteld.</value></data>
+  <data name="Rhythm" xml:space="preserve"><value>Ritme</value></data>
+  <data name="Rhythm_daily" xml:space="preserve"><value>Elke dag</value></data>
+  <data name="Rhythm_every" xml:space="preserve"><value>Om de paar dagen</value></data>
+  <data name="Rhythm_cycle" xml:space="preserve"><value>Met stopperiode</value></data>
+  <data name="Cycle_On" xml:space="preserve"><value>dagen innemen, dan</value></data>
+  <data name="Cycle_Off" xml:space="preserve"><value>dagen stoppen</value></data>
+  <data name="Cycle_From" xml:space="preserve"><value>Eerste inname van de huidige cyclus</value></data>
+  <data name="Cycle_From_Help" xml:space="preserve"><value>Bij een pilstrip: de dag waarop je de eerste pil van de huidige strip nam. Daarvan wordt de cyclus geteld.</value></data>
+  <data name="Cycle_StatusOn" xml:space="preserve"><value>Dag {0} van {1} · stopperiode {2} – {3} · opnieuw starten op {4}</value></data>
+  <data name="Cycle_StatusOff" xml:space="preserve"><value>Stopperiode, dag {0} van {1} · opnieuw starten op {2}</value></data>
+  <data name="Flash_Cycle" xml:space="preserve"><value>Stopperiode opgeslagen. Tel de voorraad nu even na, dan klopt de stand meteen.</value></data>
   <data name="Recount_Result" xml:space="preserve"><value>Wordt geregistreerd als {0}.</value></data>
   <data name="Recount_Deducted" xml:space="preserve"><value>Al afgetrokken voor vandaag: {0} ({1}).</value></data>
   <data name="Recount_NoTime" xml:space="preserve"><value>zonder uur</value></data>

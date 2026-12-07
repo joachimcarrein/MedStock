@@ -44,6 +44,8 @@ public class MedStockDb(DbContextOptions<MedStockDb> options) : DbContext(option
             e.Property(x => x.UsageMode).HasConversion<string>().HasMaxLength(20);
             e.Property(x => x.NotificationsEnabled).HasDefaultValue(true);
             e.Property(x => x.Every).HasDefaultValue(1);
+            e.Property(x => x.CycleOnDays).HasDefaultValue(0);
+            e.Property(x => x.CycleOffDays).HasDefaultValue(0);
             e.Property(x => x.Moments).HasConversion(
                 v => JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),
                 v => JsonSerializer.Deserialize<List<DoseMoment>>(v, (JsonSerializerOptions?)null) ?? new List<DoseMoment>(),

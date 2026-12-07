@@ -17,14 +17,19 @@ public sealed record StockInput(
     decimal SnapshotUnits,
     DateOnly? EndDate = null,
     int Every = 1,
-    DateOnly? EveryFrom = null)
+    DateOnly? EveryFrom = null,
+    int CycleOnDays = 0,
+    int CycleOffDays = 0)
 {
     public static StockInput From(Medication m, Snapshot s) =>
         new(m.UsageMode, m.PerDay, m.Weekly, m.Paused, m.MinStockUnits, m.UnitsPerPackage, s.Date, s.TotalUnits, m.EndDate,
-            m.Every, m.EveryFrom);
+            m.Every, m.EveryFrom, m.CycleOnDays, m.CycleOffDays);
 
-    /// <summary>"Every N days/weeks" with a known anchor; otherwise every day / every week.</summary>
-    public bool HasRhythm => Every > 1 && EveryFrom is not null;
+    /// <summary>"X days on, Y days off" (PerDay) counted from <see cref="EveryFrom"/>, the first dose day of a cycle.</summary>
+    public bool HasCycle => Mode == UsageMode.PerDay && CycleOnDays > 0 && CycleOffDays > 0 && EveryFrom is not null;
+
+    /// <summary>"Every N days/weeks" or a stop period with a known anchor; otherwise every day / every week.</summary>
+    public bool HasRhythm => (Every > 1 && EveryFrom is not null) || HasCycle;
 }
 
 public sealed record StockResult(
@@ -61,16 +66,26 @@ public static class StockCalculator
 
     /// <summary>
     /// Every N days: d is a dose day when it is a multiple of N days away from the anchor. Every N weeks: d's week (Monday to
-    /// Sunday) is a multiple of N weeks away from the anchor's week. Works before the anchor too.
+    /// Sunday) is a multiple of N weeks away from the anchor's week. A stop period: d is one of the first X days of its
+    /// cycle. Works before the anchor too.
     /// </summary>
     public static bool InRhythm(StockInput i, DateOnly d)
     {
         if (!i.HasRhythm) return true;
+        if (i.HasCycle) return CycleDay(i, d) < i.CycleOnDays;
         var from = i.EveryFrom!.Value;
         int diff = i.Mode == UsageMode.Weekly
             ? (Monday(d).DayNumber - Monday(from).DayNumber) / 7
             : d.DayNumber - from.DayNumber;
         return ((diff % i.Every) + i.Every) % i.Every == 0;
+    }
+
+    /// <summary>Position of d in its cycle, 0-based: 0 .. on−1 are dose days, on .. on+off−1 the stop period.</summary>
+    public static int CycleDay(StockInput i, DateOnly d)
+    {
+        int len = i.CycleOnDays + i.CycleOffDays;
+        int diff = d.DayNumber - i.EveryFrom!.Value.DayNumber;
+        return ((diff % len) + len) % len;
     }
 
     private static DateOnly Monday(DateOnly d) => d.AddDays(-WeekdayIndex(d));

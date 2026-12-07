@@ -17,6 +17,7 @@ public class DetailsModel(MedStockDb db, IClock clock, AppPaths paths, Medicatio
     public long PhotoVersion { get; private set; }
     /// <summary>Today's doses still to come: a recount subtracts them (shown before saving).</summary>
     public List<DoseMoment> PendingToday { get; private set; } = [];
+    public DateOnly Today => clock.Today;
     public TimeOnly UntimedTakenFrom { get; private set; }
     /// <summary>The latest changes (newest first) with the change in units and who made them.</summary>
     public List<HistoryEntry> History { get; private set; } = [];
@@ -184,6 +185,7 @@ public class DetailsModel(MedStockDb db, IClock clock, AppPaths paths, Medicatio
             "barcode-removed" => l["Flash_BarcodeRemoved"],
             "reminder" => l["Flash_Reminder"],
             "undone" => l["Flash_Undone"],
+            "cycle" => l["Flash_Cycle"],
             _ => null,
         })?.Value;
     }

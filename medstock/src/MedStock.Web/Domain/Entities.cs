@@ -103,8 +103,14 @@ public class Medication
     public TimeOnly? WeeklyTime { get; set; }
     /// <summary>Every N days (PerDay) or every N weeks (Weekly); 1 = every day / every week.</summary>
     public int Every { get; set; } = 1;
-    /// <summary>A day of the rhythm when <see cref="Every"/> &gt; 1: a dose day (PerDay) or a day in a dose week (Weekly).</summary>
+    /// <summary>
+    /// A day of the rhythm when <see cref="Every"/> &gt; 1: a dose day (PerDay) or a day in a dose week (Weekly). With a
+    /// stop period (<see cref="CycleOffDays"/> &gt; 0): the first dose day of a cycle (e.g. the first pill of a strip).
+    /// </summary>
     public DateOnly? EveryFrom { get; set; }
+    /// <summary>Stop period (PerDay): <see cref="CycleOnDays"/> dose days, then <see cref="CycleOffDays"/> days without (e.g. 21/7). 0 = none.</summary>
+    public int CycleOnDays { get; set; }
+    public int CycleOffDays { get; set; }
     public decimal MinStockUnits { get; set; }
     public int? AlertDays { get; set; }
     public int? CoverageDays { get; set; }

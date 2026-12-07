@@ -63,6 +63,7 @@ public class EditModel(MedStockDb db, MedicationService service, IStringLocalize
         }
 
         int id;
+        bool cycleStarted = false;
         if (IsNew)
         {
             var m = new Medication();
@@ -78,8 +79,10 @@ public class EditModel(MedStockDb db, MedicationService service, IStringLocalize
             {
                 await service.UpdateAsync(id, Input.ExpectedSnapshotId, m =>
                 {
+                    var before = (m.CycleOnDays, m.CycleOffDays, m.EveryFrom);
                     SetProfile(m);
                     Input.ApplyTo(m);
+                    cycleStarted = m.CycleOffDays > 0 && before != (m.CycleOnDays, m.CycleOffDays, m.EveryFrom);
                 });
             }
             catch (KeyNotFoundException) { return NotFound(); }
@@ -92,7 +95,10 @@ public class EditModel(MedStockDb db, MedicationService service, IStringLocalize
                 return Page();
             }
         }
-        return RedirectToPage("/Medications/Details", new { id });
+        // A new or changed stop period changes the expected stock (e.g. a workaround with extra units per strip): ask for a recount.
+        return cycleStarted
+            ? RedirectToPage("/Medications/Details", new { id, done = "cycle" })
+            : RedirectToPage("/Medications/Details", new { id });
     }
 
     private void Validate()
@@ -120,8 +126,17 @@ public class EditModel(MedStockDb db, MedicationService service, IStringLocalize
             if (Input.Moments[i].Amount < 0) Err($"{nameof(Input.Moments)}[{i}].{nameof(MomentInput.Amount)}", "Val_NonNegative");
         if (Input.UsageMode != UsageMode.AsNeeded)
         {
-            if (Input.Every is < 1 or > 365) Err(nameof(Input.Every), "Val_Range");
-            else if (Input.Every > 1 && Input.EveryFrom is null) Err(nameof(Input.EveryFrom), "Val_Required");
+            if (Input.IsCycle)
+            {
+                if (Input.CycleOnDays is not (>= 1 and <= 365)) Err(nameof(Input.CycleOnDays), "Val_Range");
+                if (Input.CycleOffDays is not (>= 1 and <= 365)) Err(nameof(Input.CycleOffDays), "Val_Range");
+                if (Input.EveryFrom is null) Err(nameof(Input.EveryFrom), "Val_Required");
+            }
+            else if (Input.UsageMode == UsageMode.Weekly || Input.Kind == MedicationInput.EveryN)
+            {
+                if (Input.Every is < 1 or > 365) Err(nameof(Input.Every), "Val_Range");
+                else if (Input.Every > 1 && Input.EveryFrom is null) Err(nameof(Input.EveryFrom), "Val_Required");
+            }
         }
         if (Input.Weekly.Length != 7) Input.Weekly = [.. Input.Weekly.Concat(new decimal[7]).Take(7)];
         for (var i = 0; i < 7; i++)
@@ -167,9 +182,29 @@ public sealed class MedicationInput
     /// <summary>Index 0 = Monday, regardless of the UI order.</summary>
     public decimal[] Weekly { get; set; } = new decimal[7];
     public TimeOnly? WeeklyTime { get; set; }
+    public const string Daily = "daily", EveryN = "every", Cycle = "cycle";
+    public static readonly string[] RhythmKinds = [Daily, EveryN, Cycle];
+
+    /// <summary>Rhythm of a daily schedule (PerDay): every day, every N days, or a stop period. Weekly mode uses <see cref="Every"/>.</summary>
+    public string? Rhythm { get; set; }
+    /// <summary><see cref="Rhythm"/>, or derived from <see cref="Every"/> when the form did not send it.</summary>
+    public string Kind => Rhythm is Daily or EveryN or Cycle ? Rhythm : Every > 1 ? EveryN : Daily;
     /// <summary>Every N days (PerDay) or weeks (Weekly).</summary>
     public int? Every { get; set; } = 1;
+    /// <summary>Anchor of the rhythm; with a stop period the first dose day of the current cycle (first pill of the strip).</summary>
     public DateOnly? EveryFrom { get; set; }
+    /// <summary>Stop period: dose days, then days without (pre-filled with the usual 21/7 of a contraceptive pill).</summary>
+    public int? CycleOnDays { get; set; } = 21;
+    public int? CycleOffDays { get; set; } = 7;
+
+    public bool IsCycle => UsageMode == UsageMode.PerDay && Kind == Cycle;
+    /// <summary>Whether the start date field is needed (initial visibility; the script keeps it in sync).</summary>
+    public bool UsesFromDate => UsageMode switch
+    {
+        UsageMode.PerDay => Kind == Cycle || (Kind == EveryN && Every > 1),
+        UsageMode.Weekly => Every > 1,
+        _ => false,
+    };
     public decimal MinStockUnits { get; set; }
     public int? AlertDays { get; set; }
     public int? CoverageDays { get; set; }
@@ -184,7 +219,9 @@ public sealed class MedicationInput
         Moments = DoseSchedule.MomentsOf(m) is { Count: > 0 } moments
             ? moments.Select(x => new MomentInput { Time = x.Time, Amount = x.Amount }).ToList()
             : [new()],
-        Weekly = (decimal[])m.Weekly.Clone(), WeeklyTime = m.WeeklyTime, Every = m.Every, EveryFrom = m.EveryFrom, MinStockUnits = m.MinStockUnits, AlertDays = m.AlertDays,
+        Weekly = (decimal[])m.Weekly.Clone(), WeeklyTime = m.WeeklyTime, Every = m.Every, EveryFrom = m.EveryFrom,
+        Rhythm = m.CycleOffDays > 0 ? Cycle : m.Every > 1 ? EveryN : Daily,
+        CycleOnDays = m.CycleOffDays > 0 ? m.CycleOnDays : 21, CycleOffDays = m.CycleOffDays > 0 ? m.CycleOffDays : 7, MinStockUnits = m.MinStockUnits, AlertDays = m.AlertDays,
         CoverageDays = m.CoverageDays, NotificationsEnabled = m.NotificationsEnabled,
     };
 
@@ -205,8 +242,11 @@ public sealed class MedicationInput
         m.PerDay = UsageMode == UsageMode.PerDay ? moments.Sum(x => x.Amount) : 0;
         m.Weekly = UsageMode == UsageMode.Weekly ? (decimal[])Weekly.Clone() : new decimal[7];
         m.WeeklyTime = UsageMode == UsageMode.Weekly ? WeeklyTime : null;
-        m.Every = UsageMode == UsageMode.AsNeeded ? 1 : Math.Max(1, Every ?? 1);
-        m.EveryFrom = m.Every > 1 ? EveryFrom : null;
+        bool cycle = IsCycle;
+        m.Every = UsageMode == UsageMode.AsNeeded || cycle || (UsageMode == UsageMode.PerDay && Kind == Daily) ? 1 : Math.Max(1, Every ?? 1);
+        m.CycleOnDays = cycle ? CycleOnDays!.Value : 0;
+        m.CycleOffDays = cycle ? CycleOffDays!.Value : 0;
+        m.EveryFrom = m.Every > 1 || cycle ? EveryFrom : null;
         m.MinStockUnits = MinStockUnits;
         m.AlertDays = AlertDays;
         m.CoverageDays = CoverageDays;

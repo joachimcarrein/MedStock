@@ -15,6 +15,21 @@ public static class Texts
     public static string Format(string key, CultureInfo culture, params object?[] args) =>
         string.Format(culture, Get(key, culture), args);
 
+    /// <summary>
+    /// Where a stop-period schedule stands today ("Day 8 of 21 · stop period … · start again on …"); null without a stop
+    /// period, when paused or for a finished course.
+    /// </summary>
+    public static string? CycleStatus(Medication m, DateOnly today, CultureInfo c)
+    {
+        var i = StockInput.From(m, new Snapshot { Date = today });
+        if (!i.HasCycle || m.Paused || today > m.EndDate) return null;
+        int day = StockCalculator.CycleDay(i, today), on = i.CycleOnDays, off = i.CycleOffDays;
+        var restart = today.AddDays(on + off - day);
+        if (day >= on) return Format("Cycle_StatusOff", c, day - on + 1, off, ShortDate(restart, c));
+        var stop = today.AddDays(on - day);
+        return Format("Cycle_StatusOn", c, day + 1, on, ShortDate(stop, c), ShortDate(restart.AddDays(-1), c), ShortDate(restart, c));
+    }
+
     public static string Unit(MedicationType t, decimal count, CultureInfo c) =>
         Get($"Unit_{t}_{(count == 1 ? "One" : "Other")}", c);
 

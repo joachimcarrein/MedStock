@@ -292,6 +292,17 @@
   <data name="Every_Weeks" xml:space="preserve"><value>semaine(s)</value></data>
   <data name="Every_From" xml:space="preserve"><value>À partir du</value></data>
   <data name="Every_From_Help" xml:space="preserve"><value>Un jour avec une dose (p. ex. la prochaine ou la dernière) ; le rythme est compté à partir de là.</value></data>
+  <data name="Rhythm" xml:space="preserve"><value>Rythme</value></data>
+  <data name="Rhythm_daily" xml:space="preserve"><value>Chaque jour</value></data>
+  <data name="Rhythm_every" xml:space="preserve"><value>Tous les quelques jours</value></data>
+  <data name="Rhythm_cycle" xml:space="preserve"><value>Avec une pause</value></data>
+  <data name="Cycle_On" xml:space="preserve"><value>jours de prise, puis</value></data>
+  <data name="Cycle_Off" xml:space="preserve"><value>jours de pause</value></data>
+  <data name="Cycle_From" xml:space="preserve"><value>Première prise du cycle en cours</value></data>
+  <data name="Cycle_From_Help" xml:space="preserve"><value>Pour une plaquette de pilules : le jour de la première pilule de la plaquette en cours. Le cycle est compté à partir de là.</value></data>
+  <data name="Cycle_StatusOn" xml:space="preserve"><value>Jour {0} sur {1} · pause du {2} au {3} · reprise le {4}</value></data>
+  <data name="Cycle_StatusOff" xml:space="preserve"><value>Pause, jour {0} sur {1} · reprise le {2}</value></data>
+  <data name="Flash_Cycle" xml:space="preserve"><value>Pause enregistrée. Recomptez le stock maintenant pour qu’il corresponde à ce que vous avez.</value></data>
   <data name="Recount_Result" xml:space="preserve"><value>Sera enregistré comme {0}.</value></data>
   <data name="Recount_Deducted" xml:space="preserve"><value>Déjà déduit pour aujourd'hui : {0} ({1}).</value></data>
   <data name="Recount_NoTime" xml:space="preserve"><value>sans heure</value></data>

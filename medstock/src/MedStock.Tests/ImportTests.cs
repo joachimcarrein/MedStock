@@ -39,7 +39,7 @@ public class ImportTests
                 {
                     Profile = p, Name = "Nasalix", Strength = "50 µg", Type = MedicationType.NasalSpray, UnitsPerPackage = 140, PerDay = 8,
                     Moments = [new(new TimeOnly(8, 0), 4), new(new TimeOnly(20, 0), 4)],
-                    Barcode = "5410000000001",
+                    Barcode = "5410000000001", EveryFrom = T.D("2026-11-02"), CycleOnDays = 21, CycleOffDays = 7,
                     Snapshots = [new Snapshot { Date = T.D("2026-11-07"), TotalUnits = 240 }],
                 });
                 db.Medications.Add(new Medication
@@ -80,6 +80,7 @@ public class ImportTests
             Assert.Equal(SnapshotReason.Initial, s.Reason);
             Assert.Equal([new(new TimeOnly(8, 0), 4m), new(new TimeOnly(20, 0), 4m)], nasalix.Moments);
             Assert.Equal(8m, nasalix.PerDay);
+            Assert.Equal((21, 7, (DateOnly?)T.D("2026-11-02")), (nasalix.CycleOnDays, nasalix.CycleOffDays, nasalix.EveryFrom));
             var weekject = db.Medications.Single(m => m.Name == "Weekject");
             Assert.True(weekject.Archived);
             Assert.Equal(new TimeOnly(9, 0), weekject.WeeklyTime);

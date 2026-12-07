@@ -59,7 +59,7 @@ public class ExportModel(MedStockDb db, IClock clock, ILogger<ExportModel> log) 
                 m.Barcode, m.TakeAlongUnits, m.EndDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), m.OverTheCounter,
                 m.Moments.Count > 0 ? m.Moments.Select(x => new ExportMoment(x.Time?.ToString("HH:mm", CultureInfo.InvariantCulture), x.Amount)).ToList() : null,
                 m.WeeklyTime?.ToString("HH:mm", CultureInfo.InvariantCulture), m.Every,
-                m.EveryFrom?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))).ToList());
+                m.EveryFrom?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), m.CycleOnDays, m.CycleOffDays)).ToList());
     }
 }
 
@@ -72,13 +72,14 @@ public sealed record ExportProfile(int Id, string Name, string Color, int SortOr
 
 /// <summary>
 /// Weekly: units per weekday, Monday first. Stock: total units at the END of that date. Moments: intake moments of a dose day
-/// (PerDay; PerDay is their sum). Every: every N days (PerDay) or weeks (Weekly), counted from EveryFrom.
+/// (PerDay; PerDay is their sum). Every: every N days (PerDay) or weeks (Weekly), counted from EveryFrom. CycleOnDays/CycleOffDays:
+/// a stop period (PerDay, e.g. 21/7), EveryFrom = the first dose day of a cycle.
 /// </summary>
 public sealed record ExportMedication(int Id, int ProfileId, string Name, string? Strength, string Type, decimal UnitsPerPackage,
     string UsageMode, decimal PerDay, decimal[] Weekly, decimal MinStockUnits, int? AlertDays, int? CoverageDays,
     bool NotificationsEnabled, bool Paused, bool Archived, ExportStock? Stock, string? Barcode = null,
     decimal? TakeAlongUnits = null, string? EndDate = null, bool OverTheCounter = false, List<ExportMoment>? Moments = null,
-    string? WeeklyTime = null, int Every = 1, string? EveryFrom = null);
+    string? WeeklyTime = null, int Every = 1, string? EveryFrom = null, int CycleOnDays = 0, int CycleOffDays = 0);
 
 /// <summary>Time "HH:mm" or null (no time).</summary>
 public sealed record ExportMoment(string? Time, decimal Amount);
