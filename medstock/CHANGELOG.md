@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026.12.1
+
 - Daily schedules can have a **stop period**: X days on, then Y days off (e.g. a contraceptive pill, strips of 21 with
   a stop week). Choose **Rhythm › With a stop period** and the day of the first pill of the current strip; the form
   shows where the cycle stands before you save, the detail page shows the current day and the next stop period. No
