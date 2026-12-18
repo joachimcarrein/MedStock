@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Maintenance: Entity Framework Core and test dependencies updated to their latest patch releases. No functional changes.
+
 ## 2026.12.1
 
 - Daily schedules can have a **stop period**: X days on, then Y days off (e.g. a contraceptive pill, strips of 21 with
