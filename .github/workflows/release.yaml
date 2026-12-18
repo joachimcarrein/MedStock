@@ -3,8 +3,8 @@
 # existing tags of that month (Europe/Brussels). A version can still be given explicitly with `-f version=...`.
 # Only people with write access can start it. Order matters: Home Assistant offers an update as soon as main has a
 # new version, so main is only updated after the image exists and can be pulled anonymously.
-#   1. prepare  add Dependabot bumps since the last tag to CHANGELOG.md, bump version (config.yaml, csproj), turn "## Unreleased" in CHANGELOG.md into "## <version>",
-#               commit it on branch release/<version>
+#   1. prepare  add the Dependabot bumps since the last tag to CHANGELOG.md, bump version (config.yaml, csproj),
+#               turn "## Unreleased" in CHANGELOG.md into "## <version>", commit it on branch release/<version>
 #   2. test     run the tests on that commit
 #   3. build    build, sign and publish the images (build.yaml)
 #   4. publish  check the manifest anonymously, fast-forward main (via the RELEASE_DEPLOY_KEY deploy key, the only
