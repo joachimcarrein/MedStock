@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026.12.2
+
 - Maintenance: Entity Framework Core and test dependencies updated to their latest patch releases. No functional changes.
 
 ## 2026.12.1
