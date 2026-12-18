@@ -60,7 +60,7 @@ jobs:
       # "## Unreleased" for its bumps since the last tag, so a release of only Dependabot merges still has notes.
       # Left out: GitHub Actions and other names with a '/' (also the dotnet/* Docker images, which only move with a
       # .NET upgrade that gets a manual entry), packages referenced only by test projects, and bumps Unreleased
-      # already names (package and target version on one line), so a rerun or a manual entry gives no duplicate.
+      # already names (see named() below), so a rerun or a manual entry gives no duplicate.
       - name: Add Dependabot updates to the changelog
         run: |
           CL=medstock/CHANGELOG.md
@@ -78,15 +78,31 @@ jobs:
             | sed -nE 's/^Updates `([^`]+)` from ([^ ]+) to ([^ ]*[^ .])\.?$/\1 \2 \3/p; s/^Bumps (\[([^]]+)\]\([^)]*\)|([^ ]+)) from ([^ ]+) to ([^ ]*[^ .])\.?$/\2\3 \4 \5/p' \
             | awk '$1 !~ /\// { if (!($1 in from)) { from[$1] = $2; order[++n] = $1 } to[$1] = $3 }
                    END { for (i = 1; i <= n; i++) print order[i], from[order[i]], to[order[i]] }')
+          # Leave out a bump Unreleased already names (package and target version on one line, each as a whole word),
+          # e.g. a manual entry or a rerun. Letters, digits, '_', '-' and a '.' followed by a letter or digit continue
+          # a word: "Foo" does not match "Foo.Bar", "1.0.1" not "1.0.16"; the period ending a sentence is a boundary.
+          named() {
+            section | awk -v n="$1" -v t="$2" '
+              function word(s, w,   p, i, b, a, a2) {
+                p = 0
+                while ((i = index(substr(s, p + 1), w)) > 0) {
+                  p += i
+                  b = p > 1 ? substr(s, p - 1, 1) : ""
+                  a = substr(s, p + length(w), 1); a2 = substr(s, p + length(w) + 1, 1)
+                  if (b !~ /[A-Za-z0-9._-]/ && a !~ /[A-Za-z0-9_-]/ && !(a == "." && a2 ~ /[A-Za-z0-9]/)) return 1
+                }
+                return 0
+              }
+              word($0, n) && word($0, t) { f = 1 }
+              END { exit !f }'
+          }
           updates=""
           while read -r name from to; do
             [ -n "$name" ] || continue
             if printf '%s\n' "$test_only" | awk -v n="$name" '$0 == n { f = 1 } END { exit !f }'; then
               echo "Test project only: $name"; continue
             fi
-            if section | awk -v n="$name" -v t="$to" 'index($0, n) && index($0, t) { f = 1 } END { exit !f }'; then
-              echo "Already in the changelog: $name $to"; continue
-            fi
+            if named "$name" "$to"; then echo "Already in the changelog: $name $to"; continue; fi
             updates="${updates:+$updates, }$name $from → $to"
           done <<< "$bumps"
           if [ -z "$updates" ]; then echo "No new Dependabot updates since $last"; exit 0; fi
